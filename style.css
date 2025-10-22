@@ -1,0 +1,162 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #0d1b2a;
+  color: #f1f1f1;
+}
+
+.header {
+  text-align: center;
+  background: linear-gradient(135deg, #001233, #002855);
+  color: #ffd700;
+  padding: 2rem 1rem 2.5rem; /* beri ruang ekstra untuk garis */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.title {
+  font-family: 'Cinzel Decorative', serif; /* font gagah */
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #f5cc00;
+}
+
+.input-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: #001845;
+}
+
+input {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: none;
+  width: 250px;
+  outline: none;
+  font-size: 1rem;
+}
+
+button {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ffd700, #f5cc00);
+  color: #001233;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.clan-container {
+  display: grid;
+  grid-template-columns: repeat(3, 340px); /* ✅ 3 kolom */
+  justify-content: center;                 /* ✅ Rata tengah */
+  gap: 2rem;
+  padding: 2rem 0;
+  margin: 0 auto;
+  max-width: 1200px;                      /* agar pas 3 kolom */
+}
+
+.clan-card {
+  background-color: #022859;
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  width: 340px;
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+
+.clan-card:hover {
+  transform: scale(1.03);
+}
+
+.clan-banner {
+  height: 160px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #001233;
+  border-bottom: 2px solid #ffd700;
+}
+
+.clan-info {
+  padding: 1rem;
+  color: #fff;
+}
+
+.clan-info h3 {
+  margin: 0;
+  color: #ffd700;
+}
+
+.loading {
+  grid-column: 1 / -1; /* biar ambil lebar penuh */
+  text-align: center;  /* ✅ teks rata tengah */
+  font-size: 1.5rem;
+  color: #ffd700;
+  font-weight: bold;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Garis emas di bawah judul */
+.title::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
+  border-radius: 2px;
+  margin: 10px auto 0;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+}
+
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: #001233;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .clan-container {
+    grid-template-columns: 1fr; /* HP jadi 1 kolom */
+    max-width: 400px;
+  }
+}
+
+/* Responsif di HP */
+@media (max-width: 768px) {
+  .clan-container {
+    grid-template-columns: 1fr; /* ✅ Jadi 1 kolom di HP */
+    max-width: 400px;
+  }
+
+  .clan-card {
+    width: 100%;
+  }
+}
